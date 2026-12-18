@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build your restaurant's system · HASI Designs</title>
+  <meta name="description" content="Pick the features for your restaurant's customer app, rider app, website and control system. One feature at a time, with a live demo of each.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#EFE7D6">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Build your restaurant's system">
+  <meta property="og:description" content="80 features, one screen each. Watch each one work, tick what you want. Takes about 15 minutes.">
+  <meta property="og:image" content="/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M10 4h44v52l-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4-5.5 4-5.5-4L10 56z' fill='%23FBF9F2' stroke='%231E1910' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M20 22h24M20 32h24M20 42h14' stroke='%231E1910' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap&text=%D8%A2%D8%A7%D8%A8%D8%AE%D8%AF%D8%B1%D8%B2%D8%B3%D8%B4%D9%84%D9%85%D9%86%D9%88%D9%B9%D9%BE%DA%86%DA%88%DA%91%DA%A9%DA%AF%DA%BA%DB%81%DB%8C%DB%92%DB%B0%DB%B1%DB%B2%DB%B3%DB%B4%DB%B5%DB%B6%DB%B7%DB%B8%DB%B9">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="scenes.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-chapter="welcome" data-screen="welcome">
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar" id="topbar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-controls="menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span class="t">Chapters</span><span class="sr-only">Open chapter menu</span>
+    </button>
+    <div class="counter">
+      <div class="counter-text" aria-hidden="true"><b id="countMain">Feature 1 of 80</b><span id="countChap">Customer App, 1 of 33</span></div>
+      <div class="progress" id="progress" aria-hidden="true"></div>
+    </div>
+    <button class="ticket-tab" id="ticketTab" type="button" aria-controls="ticketWrap" aria-expanded="false">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h12v16l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L4 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 7h6M7 10.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span class="n" id="ticketCount">0</span><span class="sr-only">features on your ticket. Open ticket</span>
+    </button>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <aside class="ticket-wrap" id="ticketWrap" aria-label="Your order ticket"></aside>
+
+  <dialog class="menu" id="menu" aria-label="Chapters and features"></dialog>
+
+  <div class="transition" id="transition" aria-hidden="true"></div>
+  <div class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript><p style="padding:24px;font:18px system-ui">Please turn on JavaScript to use this page.</p></noscript>
+</body>
+</html>
