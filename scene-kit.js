@@ -225,13 +225,13 @@ export function runScene(scene, host, ctx) {
       cleanups.push(() => el.removeEventListener(ev, fn, opts));
     },
     /** stop the story, keep its end state, hand control to the user */
-    takeover() {
+    takeover(runPending = true) {
       for (const id of timers) clearTimeout(id);
       timers.clear();
       for (const id of rafs) cancelAnimationFrame(id);
       rafs.clear();
       const pending = ops.filter((o) => !o.done && o.kind !== "loop" && o.kind !== "press").sort((a, b) => a.t - b.t);
-      for (const op of pending) { op.done = true; op.fn(); }
+      for (const op of pending) { op.done = true; if (runPending) op.fn(); }
       for (const a of anims) {
         try { a.finish(); } catch {}
         try { a.commitStyles(); } catch {}
@@ -272,12 +272,14 @@ export function runScene(scene, host, ctx) {
       api.on(el, "pointerup", up);
       api.on(el, "pointercancel", up);
     },
-    /** click/tap handler that also ends the story first */
-    tapOn(sel, fn) {
+    /** click/tap handler that also ends the story first.
+     *  { asSeen: true } stops the story where it is, so a toggle flips what
+     *  the visitor can see right now instead of the story's end state. */
+    tapOn(sel, fn, o = {}) {
       $$(sel).forEach((el) => {
         el.dataset.nodrag = "";
         el.style.cursor = "pointer";
-        api.on(el, "click", (e) => { e.stopPropagation(); api.takeover(); fn(el, e); });
+        api.on(el, "click", (e) => { e.stopPropagation(); api.takeover(!o.asSeen); fn(el, e); });
       });
     },
   };

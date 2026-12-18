@@ -94,7 +94,7 @@ S.s03 = {
     <div class="k-win">
       ${head("Available today")}
       <div class="row" style="gap:12px;flex:1;min-height:0;align-items:stretch">
-        <div class="pane" style="flex:1;padding:4px 10px">${D.map(([f, n, p], i) => `<div class="row" style="gap:10px;padding:7px 0;border-bottom:${i < 3 ? "1px solid #EEECE4" : 0}">${food(f, "", "width:34px;height:34px")}<div style="flex:1"><b>${n}</b><div style="color:${MUT}">${rs(p)}</div></div><span class="st st${i}" style="font-weight:700;color:${GRN};width:62px;text-align:right">In stock</span><span class="tg tg${i}" data-i="${i}">${sw(`sw${i}`, true)}</span></div>`).join("")}</div>
+        <div class="pane" style="flex:1;padding:4px 10px">${D.map(([f, n, p], i) => `<div class="row" style="gap:10px;padding:7px 0;border-bottom:${i < 3 ? "1px solid #EEECE4" : 0}">${food(f, "", "width:34px;height:34px")}<div style="flex:1"><b>${n}</b><div style="color:${MUT}">${rs(p)}</div></div><span class="st st${i}" style="font-weight:700;color:${GRN};width:62px;text-align:right">In stock</span><span class="tg tg${i}" data-i="${i}" style="display:inline-flex">${sw(`sw${i}`, true)}</span></div>`).join("")}</div>
         <div style="width:250px;position:relative">
           ${miniPhone("", "left:0;top:0;width:112px;height:226px", `<b style="font-size:10px">Menu</b>${D.slice(0, 3).map(([f, n, p], i) => `<div class="pi pi${i}" style="display:flex;gap:4px;align-items:center;padding:3px;border-radius:6px;background:#fff;position:relative">${food(f, "", "width:24px;height:24px")}<span style="flex:1">${n}</span><span class="so abs" style="right:2px;top:2px;padding:1px 4px;border-radius:4px;background:${RED};color:#fff;font-weight:800;font-size:7px;opacity:0">SOLD OUT</span></div>`).join("")}`)}
           ${miniBrowser("", "left:122px;top:24px;width:128px;height:150px", `<b style="color:${RED}">Menu</b>${D.slice(0, 3).map(([f, n], i) => `<div class="bi bi${i}" style="display:flex;gap:4px;align-items:center;position:relative">${food(f, "", "width:22px;height:22px")}<span style="flex:1">${n}</span><span class="so abs" style="right:0;top:3px;padding:1px 4px;border-radius:4px;background:${RED};color:#fff;font-weight:800;font-size:7px;opacity:0">SOLD OUT</span></div>`).join("")}`)}
@@ -112,7 +112,7 @@ S.s03 = {
     a.press(1200, ".sw0");
     a.call(1200, () => set(0, false));
     a.end(2200);
-    a.tapOn(".tg", (el) => { const i = +el.dataset.i; set(i, !on[i]); });
+    a.tapOn(".tg", (el) => { const i = +el.dataset.i; set(i, !on[i]); }, { asSeen: true });
   },
 };
 
@@ -354,7 +354,7 @@ S.s10 = {
     a.call(1300, () => { st[2][2] = 0; paint(); });
     a.at(1350, ".pm2-2, .cv2", [{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }], { dur: 350, ease: SNAP });
     a.end(2200);
-    a.tapOn('.pm:not([data-r="0"])', (el) => { const r = +el.dataset.r, i = +el.dataset.i; st[r][i] = st[r][i] ? 0 : 1; paint(); });
+    a.tapOn('.pm:not([data-r="0"])', (el) => { const r = +el.dataset.r, i = +el.dataset.i; st[r][i] = st[r][i] ? 0 : 1; paint(); }, { asSeen: true });
   },
 };
 
@@ -417,6 +417,7 @@ S.s12 = {
       a.$(".cap").style.background = v ? `radial-gradient(circle at 40% 35%,#4FB47E,${GRN} 60%,#1D5E3A)` : `radial-gradient(circle at 40% 35%,#E5523A,${RED} 60%,#8E2010)`;
       a.$(".cap").style.boxShadow = v ? "0 8px 0 #1D5E3A,0 14px 24px -8px rgba(0,0,0,.5)" : "0 8px 0 #7A1C0E,0 14px 24px -8px rgba(0,0,0,.5)";
       a.$(".hold").style.strokeDashoffset = 1;
+      a.$(".cap").style.transform = "";
       const m = a.$(".cpm");
       m.textContent = v ? "Busy right now. Back in 30 min." : "Open · order now";
       m.style.background = v ? "#F6DCD6" : "#DDF3E5"; m.style.color = v ? RED : GRN;
@@ -436,6 +437,6 @@ S.s12 = {
     a.at(2700, ".cap", [{ transform: "translateY(5px)" }, { transform: "translateY(0)" }], { dur: 200, ease: SNAP });
     ping(3300, "Blocked · Johar Town", true);
     a.end(4000);
-    a.tapOn(".bt", () => set(!paused));
+    a.tapOn(".bt", () => set(!paused), { asSeen: true });
   },
 };

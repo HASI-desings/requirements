@@ -131,7 +131,7 @@
 .k-win table { border-collapse: collapse; width: 100%; }
 .k-win td, .k-win th { text-align: left; padding: 5px 8px; border-bottom: 1px solid #EEECE4; white-space: nowrap; }
 .k-win th { font-size: 10px; color: #6B716D; text-transform: uppercase; letter-spacing: .05em; }
-.k-switch { width: 42px; height: 24px; border-radius: 12px; background: #CBD0CC; position: relative; flex: none; transition: background-color .25s; }
+.k-switch { display: inline-block; width: 42px; height: 24px; border-radius: 12px; background: #CBD0CC; position: relative; flex: none; transition: background-color .25s; }
 .k-switch i { position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
 .k-switch.on { background: #2E8B57; }
 .k-switch.on i { transform: translateX(18px); }

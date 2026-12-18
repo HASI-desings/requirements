@@ -81,7 +81,7 @@ S.r02 = {
     a.press(1000, ".sw");
     a.call(1000, () => set(true));
     a.end(2200);
-    a.tapOn(".sw", () => set(!on));
+    a.tapOn(".sw", () => set(!on), { asSeen: true });
   },
 };
 
