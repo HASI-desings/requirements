@@ -937,3 +937,45 @@ body[data-screen="failed"]::before, body[data-screen="thanks"]::before {
 
 .fail-actions { display: grid; gap: 10px; width: min(100%, 360px); }
 .fail-actions .btn { width: 100%; }
+
+/* ── Text mode: plain explanation instead of the animated scene ── */
+.stage.text .stage-inner { position: relative; inset: auto; height: 100%; display: grid; place-items: center; padding: clamp(12px, 3vw, 40px); }
+.explain {
+  width: 100%; max-width: 620px;
+  background: var(--surface); color: var(--surface-ink);
+  border-radius: 24px; padding: clamp(22px, 3.4vw, 40px);
+  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 30px 60px -36px rgba(0,0,0,.55);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.explain.in { animation: xIn .35s var(--ease-out, cubic-bezier(.2,.8,.2,1)) both; }
+@keyframes xIn { from { opacity: 0; transform: translateY(12px); } }
+.explain .xk { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.explain .xw { font-size: clamp(19px, 1.9vw, 25px); line-height: 1.45; font-weight: 520; }
+.explain .xeg { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 4px; }
+.explain .xeg[hidden] { display: none; }
+.explain .xeg p:last-child { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.45; font-weight: 600; }
+.explain .xwho { font-size: 14px; opacity: .75; }
+.stage.text .try, .stage.text .replay { display: none; }
+@media (max-width: 900px) {
+  .stage.text { height: auto !important; }
+  .stage.text .stage-inner { padding: 4px 0 0; }
+  .explain { border-radius: 18px; gap: 12px; }
+}
+
+/* chapter intro: the plain list of features in this chapter */
+.intro-list {
+  list-style: none; counter-reset: f; columns: 2; column-gap: 24px;
+  background: var(--surface); color: var(--surface-ink); border-radius: 24px; padding: 22px 26px;
+  font-size: 15px; font-weight: 600; max-height: 70svh; overflow: auto;
+}
+.intro-list li { counter-increment: f; break-inside: avoid; display: flex; gap: 8px; align-items: baseline; padding: 5px 0; }
+.intro-list li::before { content: counter(f, decimal-leading-zero); font-family: var(--f-mono); font-size: 12px; opacity: .55; }
+.intro-list em { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 900px) { .intro-list { columns: 1; max-height: none; } }
+@media (max-width: 900px) {
+  .feature:has(.stage.text) { display: flex; flex-direction: column; }
+  .feature:has(.stage.text) .info { order: 0; padding-bottom: 0; }
+  .feature:has(.stage.text) .stage { order: 1; margin: 0; padding: 12px 14px 0; }
+  .feature:has(.stage.text) .def { display: none; }
+  .feature:has(.stage.text) .info .eyebrow { display: block; }
+}

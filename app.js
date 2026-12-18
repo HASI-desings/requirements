@@ -5,9 +5,15 @@
 import { APPS, FEATURES, FEATURE_BY_ID, featuresOf, appOf, TIER_LABEL, RESTAURANT_NAME, BRAND_NAME, WHATSAPP_NUMBER } from "./features.js";
 import { validateInput, buildReport, reportFileName, newSubmissionId, slugify, LIMITS, karachiParts } from "./report.js";
 import { uploadReport, loadSdk } from "./supabase.js";
-import { SCENES } from "./scenes.js";
 import { runScene, injectSprite, esc } from "./scene-kit.js";
-import { introArt, playTransition } from "./transitions.js";
+import { EXPLAIN } from "./explain.js";
+
+// Animated scenes are switched off for now: every feature is explained in
+// plain text. Set this to true to bring the animations and transitions back.
+const SHOW_VISUALS = true;
+const { SCENES } = SHOW_VISUALS ? await import("./scenes.js") : { SCENES: {} };
+const { introArt, playTransition } = SHOW_VISUALS ? await import("./transitions.js") : { introArt: () => "", playTransition: null };
+const USED_BY = { customer: "your customers", rider: "your delivery riders", website: "people visiting your website", control: "you and your staff" };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -292,7 +298,7 @@ function go(screen, { dir = "fwd", jump = false } = {}) {
 
   // Chapter-to-chapter story transitions, only when moving forward in order.
   const chapterHop = pt.type === "intro" && pf?.type === "feature" && dir === "fwd" && !jump && pf.app !== pt.app;
-  if (chapterHop && !isReduced()) {
+  if (SHOW_VISUALS && chapterHop && !isReduced()) {
     const overlay = $("#transition");
     transitioning = playTransition(pf.app, pt.app, overlay, {
       onCover: () => render(screen, dir),
@@ -309,6 +315,10 @@ function render(screen, dir) {
   S.screen = screen;
   save();
   const p = parse(screen);
+  // The ticket lives inside the feature grid while a feature is shown. Park it
+  // back next to its backdrop before the view is rebuilt, or it is destroyed.
+  const tw = $("#ticketWrap");
+  if (tw && view.contains(tw)) $("#sheetBackdrop").after(tw);
   body.dataset.screen = p.type;
   body.dataset.chapter = p.app || "done";
   const meta = $('meta[name="theme-color"]');
@@ -349,7 +359,7 @@ function renderIntro(appKey) {
       </div>
       <button class="btn" type="button" id="introGo">See the first feature ${ICON.arrow}</button>
     </div>
-    <div class="art" aria-hidden="true">${introArt(appKey, restaurantName())}</div>
+    ${SHOW_VISUALS ? `<div class="art" aria-hidden="true">${introArt(appKey, restaurantName())}</div>` : `<ol class="intro-list">${list.map((f) => `<li><span>${esc(f.name)}</span>${f.tier === "upgrade" ? `<em>Upgrade</em>` : ""}</li>`).join("")}</ol>`}
   </section>`;
   $("#introGo").addEventListener("click", next);
   announce(`Chapter ${idx + 1}: ${app.name}. ${list.length} features.`);
@@ -399,8 +409,8 @@ function fitDevice() {
 function buildFeatureShell(appKey) {
   view.innerHTML = `
   <section class="feature" data-app="${appKey}">
-    <div class="stage" id="stage">
-      <div class="stage-inner">${deviceMarkup(appKey)}</div>
+    <div class="stage${SHOW_VISUALS ? "" : " text"}" id="stage">
+      <div class="stage-inner">${SHOW_VISUALS ? deviceMarkup(appKey) : `<article class="explain" aria-labelledby="xWhatK"><p class="xk" id="xWhatK">In simple words</p><p class="xw" id="xWhat"></p><div class="xeg"><p class="xk">Example</p><p id="xEg"></p></div><p class="xwho">Used by <b id="xWho"></b></p></article>`}</div>
       <div class="try" hidden><i></i><span></span></div>
       <button class="replay" type="button" tabindex="-1">${ICON.replay}<span>Replay</span></button>
     </div>
@@ -465,6 +475,7 @@ function buildFeatureShell(appKey) {
   });
   feat.addEventListener("pointercancel", () => (sx = null));
 
+  if (!SHOW_VISUALS) return;
   stageObserver?.disconnect();
   stageObserver = new ResizeObserver(fitDevice);
   stageObserver.observe($(".stage-inner"));
@@ -533,6 +544,7 @@ function stopScene() {
 }
 
 function mountScene(f, dir) {
+  if (!SHOW_VISUALS) return mountText(f, dir);
   const device = $(".stage .device");
   const screen = device.querySelector(".screen");
   const scene = SCENES[f.id];
@@ -589,6 +601,17 @@ function mountScene(f, dir) {
     onHint: (text) => { tryEl.querySelector("span").textContent = `Try it: ${text}`; tryEl.hidden = false; },
     onEnd: () => { replay.classList.add("show"); replay.tabIndex = 0; },
   });
+}
+
+function mountText(f, dir) {
+  const ex = EXPLAIN[f.id] || { what: f.definition, eg: "" };
+  $("#xWhat").textContent = ex.what;
+  $("#xEg").textContent = ex.eg;
+  $(".explain .xeg").hidden = !ex.eg;
+  $("#xWho").textContent = USED_BY[f.app];
+  const card = $(".explain");
+  card.classList.remove("in");
+  if (dir !== "none" && !isReduced()) { void card.offsetWidth; card.classList.add("in"); }
 }
 
 // ── Chapter menu ────────────────────────────────────────────
