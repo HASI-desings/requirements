@@ -1,0 +1,11 @@
+{
+  "name": "restaurant-feature-picker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive feature picker for a restaurant client. Static site, no build step.",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "start": "npx --yes serve -l 4173 ."
+  }
+}
